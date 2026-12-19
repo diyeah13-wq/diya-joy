@@ -146,13 +146,212 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+
+/* ==========================================================================
+   DESIGN TOKENS — Easily configurable palette & typography variables
+   ========================================================================== */
+:root {
+  --color-ivory: #fbf7f4;
+  --color-ivory-paper: #f6efe9;
+  --color-blush: #f7e4e8;
+  --color-baby-pink: #f1cad4;
+  --color-dusty-rose: #c78294;
+  --color-dusty-rose-muted: #dfb7c1;
+
+  --color-plum: #381826;
+  --color-plum-soft: #593545;
+  --color-plum-muted: #785564;
+
+  --color-hairline: rgba(120, 85, 100, 0.18);
+  --color-hairline-strong: rgba(56, 24, 38, 0.25);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
-  * {
-    border-color: var(--color-border);
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-plum);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--color-ivory);
+    color: var(--color-plum);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: var(--color-baby-pink);
+    color: var(--color-plum);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.stripe-blush {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f9ebef 0px,
+    #f9ebef 10px,
+    #fffdfb 10px,
+    #fffdfb 20px
+  );
+}
+
+.stripe-stationery-edge {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #dfb7c1 0px,
+    #dfb7c1 8px,
+    #fbf7f4 8px,
+    #fbf7f4 16px,
+    #f1cad4 16px,
+    #f1cad4 24px,
+    #fbf7f4 24px,
+    #fbf7f4 32px
+  );
+}
+
+.journal-ruled {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 31px,
+    rgba(199, 130, 148, 0.14) 32px
+  );
+  background-size: 100% 32px;
+}
+
+.reveal-element {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 650ms var(--ease-editorial),
+    transform 650ms var(--ease-editorial);
+}
+
+.reveal-element.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes petalDriftA {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(18px, 48vh, 0) rotate(140deg);
+    opacity: 0.6;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-10px, 104vh, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petalDriftB {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(15deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.58;
+  }
+  55% {
+    transform: translate3d(-20px, 52vh, 0) rotate(-130deg);
+    opacity: 0.55;
+  }
+  88% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(12px, 105vh, 0) rotate(-260deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-a {
+  animation: petalDriftA var(--petal-duration, 18s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-petal-b {
+  animation: petalDriftB var(--petal-duration, 21s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Clean Print Stylesheet for Résumé Print / Save as PDF */
+.print-only-resume {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1f1218 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+    background: #ffffff !important;
+    color: #1f1218 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-element {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-petal-a,
+  .animate-petal-b {
+    animation: none;
+    display: none;
   }
 }
