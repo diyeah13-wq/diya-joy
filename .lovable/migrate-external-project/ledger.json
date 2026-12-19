@@ -1,7 +1,0 @@
-[
-  {"capability":"code","source":"Google AI Studio archive (Vite + React single page)","outcome":"migrate","status":"verified","next_action":"none"},
-  {"capability":"static assets (portrait, CV PDF)","source":"src/assets/images, public/assets/aistudio","outcome":"migrate to Lovable assets","status":"verified","next_action":"none"},
-  {"capability":"schema/records/auth/storage","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"},
-  {"capability":"Gemini API (declared in metadata, @google/genai dependency)","source":"metadata.json, package.json","outcome":"not used by any app code; dropped with express/dotenv/jspdf","status":"verified","next_action":"none"},
-  {"capability":"cutover: publish + GitHub","source":"user request","outcome":"user action in Lovable UI","status":"pending","next_action":"user publishes and connects GitHub"}
-]
