@@ -9,23 +9,24 @@ import { JournalSection } from "@/components/JournalSection";
 import { ContactSection } from "@/components/ContactSection";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioData";
 
-const TITLE = "Diya Joy — Computer Science & Software Engineering Portfolio";
+const TITLE = "Diya Joy | Portfolio";
 const DESCRIPTION =
-  "Personal developer portfolio of Diya Joy, third-year Computer Science Engineering student building mobile applications, machine learning projects, and digital products.";
+  "Explore the portfolio of Diya Joy, a Computer Science Engineering student building thoughtful mobile applications, machine learning projects, and digital products.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Diya Joy — Developer Portfolio" },
-      {
-        property: "og:description",
-        content:
-          "Personal developer portfolio of Diya Joy, Computer Science Engineering student building mobile applications and machine learning systems.",
-      },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/og-image.svg" },
+      { property: "og:image:alt", content: "Diya Joy | Portfolio" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: "/og-image.svg" },
     ],
   }),
   component: Index,

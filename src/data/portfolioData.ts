@@ -1,6 +1,3 @@
-import portraitAsset from "@/assets/diya-joy-portrait.jpg.asset.json";
-import cvAsset from "@/assets/diya-joy-cv.pdf.asset.json";
-
 export interface ProjectHighlight {
   value: string;
   label: string;
@@ -50,7 +47,7 @@ export const PORTFOLIO_CONFIG = {
   /**
    * Portrait image appears ONLY once on the entire site (in the Hero section).
    */
-  portraitUrl: portraitAsset.url,
+  portraitUrl: "/diya-joy-portrait.jpg",
   portraitAlt: 'Bright editorial portrait of Diya Joy in a blush-ivory blouse',
 
   name: 'Diya Joy',
@@ -89,7 +86,7 @@ export const PORTFOLIO_CONFIG = {
     linkedinUrl: 'https://www.linkedin.com/in/diya-joy-02883a36b/',
     linkedinLabel: 'Diya Joy',
     email: 'diyajoy2006@gmail.com',
-    cvUrl: cvAsset.url,
+    cvUrl: "/Diya_Joy_CV.pdf",
     cvLabel: 'Diya_Joy_CV.pdf'
   }
 };
